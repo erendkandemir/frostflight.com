@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Frost Flight | Ski Jump Challenge',
-  description: 'Guess the number, watch Uncle Austen fly, and see how you rank on the global leaderboard (aka the ssx groupchats).',};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  title: 'The opp list. | Penny Road Sigmas',
+  description: 'The unofficial Penny Road Sigmas top five opp ranking. Frostflight, repurposed.',
+  robots: { index: false, follow: false },
+};
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return <html lang="en-GB"><body>{children}</body></html>;
 }
