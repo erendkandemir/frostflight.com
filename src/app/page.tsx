@@ -119,7 +119,7 @@ export default function Home() {
           </ol>
           <Guard />
         </div>
-        <footer className="dungeon-footer"><span>LAST UPDATED: <time className="last-updated">{LAST_UPDATED || '–– / –– / ––––'}</time></span><span>PENNY ROAD SIGMAS</span></footer>
+        <footer className="dungeon-footer"><span>LAST UPDATED: <time className="last-updated">{LAST_UPDATED || '8th december (pre christmas ball)'}</time></span><span>PENNY ROAD SIGMAS</span></footer>
       </section>
     </main>
   );
