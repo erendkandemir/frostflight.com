@@ -180,3 +180,115 @@ h1 span { color: var(--ink); }
 @media(min-width:801px){.fixture-left{grid-column:1;grid-row:1}.cleaning-register{grid-column:2;grid-row:1}.fixture-right{grid-column:3;grid-row:1}}
 .intro-title{min-width:0;}
 @media(max-width:370px){#title .headline-house{font-size:9vw}#title .headline-opp{font-size:18.5vw}.cell:nth-child(3) .rank-name{font-size:11px;}}
+
+
+/* Streetwear archive. Each month is a separate screen-print-style drop. */
+.sigma-archive {
+  --archive-paper:#e7e5da;
+  background:var(--archive-paper); color:#151613;
+  padding:clamp(30px,5vw,76px) clamp(14px,5vw,82px) clamp(40px,6vw,96px);
+  border-top:3px solid #151613;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.archive-intro {max-width:1160px;margin:0 auto 38px;container-type:inline-size;}
+.archive-wordmark,.archive-season {font-size:clamp(11px,1.25vw,14px);font-weight:900;letter-spacing:.11em;line-height:1.2;}
+.archive-wordmark {margin-bottom:12px;}
+.archive-intro h2 {margin:0;font-family:Impact,'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:950;font-size:clamp(42px,12.8cqi,155px);letter-spacing:-.055em;line-height:.82;overflow-wrap:anywhere;}
+.archive-intro h2 span {color:#b4261d;}
+.archive-season {margin-top:20px;}
+.archive-stack {max-width:1160px;margin:0 auto;display:grid;gap:clamp(24px,5vw,64px);}
+.month-card {
+  --poster:#dedbd0;--print:#151613;--panel:#f3f1e7;--accent:#ffdb39;
+  background:var(--poster);color:var(--print);border:2px solid var(--print);padding:clamp(16px,3.4vw,42px);
+  min-width:0;position:relative;isolation:isolate;container-type:inline-size;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.drop-header {display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;min-width:0;font:800 11px/1.2 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase;}
+.drop-header > span {overflow-wrap:anywhere;min-width:0;}
+.drop-latest {background:var(--accent);color:var(--print);padding:6px 10px;border:1px solid currentColor;}
+.drop-month {font-family:Impact,'Arial Black','Helvetica Neue',Arial,sans-serif;font-size:clamp(36px,14cqi,158px);font-weight:950;line-height:.91;letter-spacing:-.06em;text-transform:uppercase;margin:clamp(16px,3cqi,40px) 0 clamp(18px,3.5cqi,40px);min-width:0;overflow-wrap:anywhere;}
+.drop-month span {color:var(--month-dot,var(--print));}
+.drop-grid {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(12px,2.2cqi,28px);align-items:stretch;min-width:0;}
+.drop-graphic {min-width:0;min-height:0;display:flex;align-items:center;background:var(--graphic-bg,#151613);border:2px solid var(--print);overflow:hidden;}
+.drop-art {width:100%;height:auto;max-width:100%;display:block;}
+.drop-info {min-width:0;display:grid;grid-template-rows:minmax(130px,1.15fr) minmax(120px,1fr) minmax(76px,.62fr);gap:10px;align-self:stretch;}
+.drop-panel {container-type:inline-size;background:var(--panel);color:var(--panel-ink,var(--print));min-width:0;max-width:100%;padding:clamp(12px,1.7cqi,22px);border:1.5px solid currentColor;display:flex;flex-direction:column;justify-content:space-between;gap:10px;}
+.drop-label {font:900 11px/1.25 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;overflow-wrap:anywhere;}
+.drop-name,.drop-description,.drop-small {min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;hyphens:auto;}
+.drop-name {font-family:Impact,'Arial Black','Helvetica Neue',Arial,sans-serif;font-weight:950;font-size:clamp(22px,12.5cqi,56px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;min-height:1.15em;}
+.drop-description {font-weight:750;font-size:clamp(15px,6.7cqi,25px);line-height:1.21;min-height:2.2em;}
+.drop-small {font-weight:850;font-size:clamp(15px,6.7cqi,25px);line-height:1.17;min-height:1.2em;}
+.drop-name:empty,.drop-description:empty,.drop-small:empty {display:block;border-bottom:1px solid currentColor;opacity:.35;min-height:1.4em;width:100%;}
+.drop-description:empty {min-height:2.3em;}
+.month-pending {--poster:#e3e0d1;--print:#191b12;--panel:#f6f2df;--accent:#ffdf3c;--month-dot:#b4271e;}
+.month-pending .drop-winner {background:#ffdf3c;}
+.month-pending .drop-month {font-style:italic;}
+.month-pending .drop-graphic {background:#171911;}
+.month-dino {--poster:#c1c2a3;--print:#26372b;--panel:#e8e5cb;--accent:#dfdbb9;--month-dot:#26372b;}
+.month-dino .drop-month {font-family:Georgia,'Times New Roman',serif;font-weight:900;font-style:italic;letter-spacing:-.075em;font-size:clamp(34px,12.9cqi,146px);text-align:center;text-transform:none;}
+.month-dino .drop-grid {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);}
+.month-dino .drop-graphic {grid-column:2;grid-row:1;--graphic-bg:#b6bb98;}
+.month-dino .drop-info {grid-column:1;grid-row:1;}
+.month-dino .drop-winner {background:#283b2d;color:#f0e9cf;}
+.month-celebrity {--poster:#ac232b;--print:#f4ebd8;--panel:#f4ebd8;--panel-ink:#171715;--accent:#f4ebd8;--month-dot:#1b1917;}
+.month-celebrity .drop-header {border-bottom:1px solid currentColor;padding-bottom:12px;}
+.month-celebrity .drop-month {font-size:clamp(42px,17cqi,182px);letter-spacing:-.07em;}
+.month-celebrity .drop-graphic {--graphic-bg:#f2eada;}
+.month-celebrity .drop-winner {background:#171715;color:#f4ebd8;}
+.month-celebrity .drop-mention {background:transparent;color:#f4ebd8;}
+.month-tropical {--poster:#e0e8c8;--print:#173b7a;--panel:#f4f1d6;--accent:#ffb545;--month-dot:#e08b2b;}
+.month-tropical .drop-header {border-bottom:3px double currentColor;padding-bottom:10px;}
+.month-tropical .drop-month {font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,11.9cqi,139px);font-style:italic;letter-spacing:-.075em;text-transform:none;text-align:right;}
+.month-tropical .drop-grid {grid-template-columns:minmax(0,1fr);}
+.month-tropical .drop-graphic {--graphic-bg:#e3e9c9;max-height:none;justify-content:center;}
+.month-tropical .drop-art {width:min(100%,680px);}
+.month-tropical .drop-info {grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.85fr);grid-template-rows:auto;align-items:stretch;}
+.month-tropical .drop-winner {background:#173b7a;color:#f4f1d6;}
+.month-lightning {--poster:#a1d1fa;--print:#172c45;--panel:#e4f1f9;--accent:#f3f9ff;}
+.drop-orbit {transform-origin:300px 240px;animation:archive-orbit 24s linear infinite;}
+.drop-float,.drop-rex,.drop-icon-person,.drop-duck {transform-box:fill-box;transform-origin:center;animation:archive-bob 4s ease-in-out infinite;}
+.drop-bolt,.drop-flash {animation:archive-flare 4.5s ease-in-out infinite;}
+.drop-sand {animation:archive-sand 1.8s linear infinite;}
+.drop-rex {transform-origin:50% 95%;animation:archive-rex 4s ease-in-out infinite;}
+.drop-shades {transform-box:fill-box;transform-origin:center;animation:archive-shades 6s ease-in-out infinite;}
+.drop-camera {animation:archive-camera 4s ease-in-out infinite;}
+.drop-waves {animation:archive-wave 5s ease-in-out infinite;}
+.drop-palms {transform-box:fill-box;transform-origin:50% 95%;animation:archive-palm 5.4s ease-in-out infinite;}
+@keyframes archive-orbit {to{transform:rotate(360deg)}}
+@keyframes archive-bob {0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes archive-flare {0%,30%,55%,100%{opacity:1}42%{opacity:.45}}
+@keyframes archive-sand {to{stroke-dashoffset:-12}}
+@keyframes archive-rex {0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1deg) translateY(-4px)}}
+@keyframes archive-shades {0%,45%,75%,100%{translate:0 0}57%{translate:0 4px}}
+@keyframes archive-camera {0%,100%{opacity:1}50%{opacity:.82}}
+@keyframes archive-wave {0%,100%{translate:0 0}50%{translate:-12px 5px}}
+@keyframes archive-palm {0%,100%{transform:rotate(-1deg)}50%{transform:rotate(1.5deg)}}
+@media(max-width:730px) {
+  .archive-intro {margin-bottom:25px;}
+  .archive-intro h2 {font-size:12.9cqi;}
+  .drop-grid,.month-dino .drop-grid {grid-template-columns:minmax(0,1fr);}
+  .month-dino .drop-graphic,.month-dino .drop-info {grid-column:auto;grid-row:auto;}
+  .drop-info,.month-tropical .drop-info {grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:8px;}
+  .drop-panel {padding:14px;min-height:90px;}
+  .drop-winner {min-height:110px;}
+  .drop-name {font-size:clamp(25px,10cqi,52px);}
+  .drop-description,.drop-small {font-size:clamp(16px,5cqi,23px);}
+  .drop-month {font-size:clamp(34px,13.6cqi,100px);}
+  .month-celebrity .drop-month {font-size:clamp(36px,16cqi,112px);}
+  .month-dino .drop-month {font-size:clamp(32px,12.4cqi,96px);}
+  .month-tropical .drop-month {font-size:clamp(32px,12.1cqi,96px);}
+}
+@media(max-width:375px) {
+  .sigma-archive {padding-inline:10px;}
+  .month-card {padding:12px;}
+  .drop-header {font-size:10px;}
+  .drop-panel {padding:12px;}
+}
+@media(prefers-reduced-motion:reduce) {.sigma-archive *, .sigma-archive *::before,.sigma-archive *::after{animation:none!important;}}
+/* Let the type retain its full glyph height and let populated cards grow. */
+.archive-intro h2 {line-height:1.11;}
+.drop-month {line-height:1.11;}
+.drop-name {line-height:1.08;}
+.drop-info {grid-template-rows:minmax(130px,auto) minmax(120px,auto) minmax(76px,auto);}
+.month-tropical .drop-info {grid-template-rows:auto;}
+@media(max-width:730px){.drop-info,.month-tropical .drop-info {grid-template-rows:auto;}}

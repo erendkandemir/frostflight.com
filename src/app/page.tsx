@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { rankings, cleaners, LAST_UPDATED } from './rankings';
-import type { Character } from './rankings';
+import { rankings, cleaners, LAST_UPDATED, sigmaMonths } from './rankings';
+import type { Character, SigmaMonth } from './rankings';
 
 function Clock() {
   const [time, setTime] = useState('--:--:--');
@@ -64,7 +64,7 @@ function Guard() {
                 <path d="M70 40Q48 31 52 8Q73 28 83 29M108 30Q132 23 136 7Q147 34 122 46" fill="#eac995"/>
                 <path d="M66 40L42 34L49 60L65 66M123 41L148 35L143 62L126 66" fill="#c83f24"/>
                 <path d="M59 43Q66 27 94 27Q127 27 134 49L130 77Q119 96 96 96Q68 96 57 77Z" fill="#e6542f"/>
-                <path d="M69 52L91 58L83 68L70 63ZM121 52L100 58L108 68L120 63Z" fill="#ffe8a2" strokeWidth="3"/>
+                <path d="M69 52L91 58L83 68L70 63ZM121 52L100 58L108 68L120 63" fill="#ffe8a2" strokeWidth="3"/>
                 <path d="M83 57L81 64M109 57L110 64" strokeWidth="4"/>
                 <path d="M93 63L89 72L101 71" fill="#b83423" strokeWidth="3"/>
                 <path d="M73 77Q95 71 118 76Q110 91 94 88Q81 89 73 77Z" fill="#21110d" strokeWidth="2"/>
@@ -127,8 +127,8 @@ function Prisoners({ kind }: { kind: Character }) {
       { x: 139, scale: .75, skin: light, hair: darkHair, outfit: '#b4a343', style: 'ski', variant: 2 },
     ]; break;
     case 'dark-haired-duo': figures = [
-      { x: 18, scale: 1.04, skin: '#f0be9e', hair: darkHair, outfit: '#b5a7cf', style: 'long', variant: 0 },
-      { x: 100, scale: 1.07, skin: '#efc4a0', hair: '#342622', outfit: '#599a85', style: 'long', variant: 1 },
+      { x: 18, scale: 1.04, skin: '#f0c6ac', hair: darkHair, outfit: '#b5a7cf', style: 'long', variant: 0 },
+      { x: 100, scale: 1.07, skin: '#bd885e', hair: '#342622', outfit: '#599a85', style: 'long', variant: 1 },
     ]; break;
     case 'brunette-duo': figures = [
       { x: 18, scale: 1.05, skin: '#f0c6a7', hair: '#684232', outfit: '#d58b84', style: 'long', variant: 1 },
@@ -138,7 +138,7 @@ function Prisoners({ kind }: { kind: Character }) {
     case 'silver-dress': figures = [{ x: 53, scale: 1.2, skin: '#f0c9b5', hair: '#987e70', outfit: '#d0d5de', style: 'silver', variant: 2 }]; break;
   }
   return <svg className="prisoners" viewBox="0 -13 200 165" aria-hidden="true">
-    {figures.map((figure, i) => <Figure key={i} {...figure}/>)}
+    {figures.map((figure, i) => <Figure key={i} {...figure}/>) }
   </svg>;
 }
 
@@ -157,6 +157,7 @@ function Toilet() {
     </g><g className="fixture-shine" fill="#fff" stroke="#7fb8c2" strokeWidth=".9"><path d="M99 28L103 40L115 44L103 48L99 60L95 48L83 44L95 40Z"/><path d="M116 11L118 18L125 20L118 22L116 29L114 22L107 20L114 18Z"/></g>
   </svg>;
 }
+
 function Bathtub() {
   return <svg className="fixture bathtub" viewBox="0 0 240 150" aria-hidden="true">
     <ellipse cx="119" cy="137" rx="106" ry="8" fill="#3e7d49" opacity=".27"/>
@@ -187,6 +188,150 @@ function Heaven() {
       <div className="grass-decoration" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i}/>)}</div>
     </div>
   </section>;
+}
+
+function PosterScene({ theme }: { theme: SigmaMonth['theme'] }) {
+  if (theme === 'pending') return (
+    <svg className="drop-art" viewBox="0 0 600 490" role="img" aria-label="An illustrated question mark, storm and sealed hourglass">
+      <defs>
+        <pattern id="hazard-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#e8e3c8" strokeWidth=".7" opacity=".28"/></pattern>
+        <pattern id="hazard-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#171911" opacity=".48"/></pattern>
+      </defs>
+      <rect width="600" height="490" fill="#171911"/>
+      <rect width="600" height="490" fill="url(#hazard-grid)"/>
+      <g className="drop-orbit" fill="none" stroke="#e8e3c8" strokeWidth="1.1" opacity=".7">
+        <ellipse cx="300" cy="240" rx="234" ry="183" transform="rotate(-24 300 240)" strokeDasharray="3 8"/>
+        <ellipse cx="300" cy="240" rx="234" ry="183" transform="rotate(24 300 240)" strokeDasharray="3 8"/>
+        <circle cx="300" cy="240" r="207"/>
+      </g>
+      <g className="drop-bolt" fill="#ffde42" stroke="#171911" strokeWidth="3" strokeLinejoin="round"><path d="M116 31L46 170H106L67 263L185 124H116L169 31Z"/><path d="M486 208L429 312H477L441 424L559 293H509L557 208Z"/></g>
+      <g className="drop-float" transform="translate(0 0)">
+        <path d="M188 114Q219 58 294 57Q408 58 415 157Q419 214 351 256L330 278V308H241V272Q241 230 287 195Q328 165 323 144Q317 123 291 127Q261 129 260 170H168Q168 139 188 114Z" fill="#ffde42" stroke="#10120d" strokeWidth="10" strokeLinejoin="round"/>
+        <path d="M188 114Q219 58 294 57Q408 58 415 157Q419 214 351 256L330 278V308H241V272Q241 230 287 195Q328 165 323 144Q317 123 291 127Q261 129 260 170H168Q168 139 188 114Z" fill="url(#hazard-dots)"/>
+        <rect x="238" y="326" width="95" height="87" fill="#ffde42" stroke="#10120d" strokeWidth="9" transform="rotate(-5 285 370)"/>
+      </g>
+      <g transform="translate(435 47) rotate(14 44 65)"><rect width="88" height="130" rx="4" fill="#e8e3c8" stroke="#171911" strokeWidth="4"/><path d="M18 18H70M18 111H70M23 20V39L44 64L65 39V20M23 110V91L44 66L65 91V110" fill="none" stroke="#171911" strokeWidth="4" strokeLinecap="round"/><path d="M28 104L44 84L60 104Z" fill="#171911"/><path className="drop-sand" d="M44 62V86" stroke="#171911" strokeDasharray="2 4" strokeWidth="3"/></g>
+      <path d="M16 450H584" stroke="#ffde42" strokeWidth="2" strokeDasharray="26 9"/>
+    </svg>
+  );
+  if (theme === 'dino') return (
+    <svg className="drop-art" viewBox="0 0 600 490" role="img" aria-label="Vintage screen-printed dinosaur wearing sunglasses">
+      <defs>
+        <linearGradient id="rex-skin" x1="0" y1="0" x2=".7" y2="1"><stop stopColor="#a7b37b"/><stop offset=".55" stopColor="#576347"/><stop offset="1" stopColor="#293627"/></linearGradient>
+        <pattern id="rex-scales" width="13" height="12" patternUnits="userSpaceOnUse"><path d="M0 1Q6 8 13 1M-6 7Q0 14 6 7M6 7Q12 14 18 7" fill="none" stroke="#1e2b20" strokeWidth=".9" opacity=".7"/></pattern>
+        <pattern id="rex-print" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#252b20" opacity=".45"/></pattern>
+      </defs>
+      <rect width="600" height="490" fill="#b6bb98"/>
+      <circle cx="304" cy="231" r="200" fill="#dfdbb9" stroke="#26372d" strokeWidth="2"/>
+      <circle cx="304" cy="231" r="184" fill="url(#rex-print)"/>
+      <path d="M0 393L102 315 137 365 221 296 296 368 407 295 505 355 600 293V490H0Z" fill="#718063"/>
+      <g className="drop-rex" stroke="#20291d" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M178 350Q69 365 17 287Q96 323 155 259Q184 209 266 206Q283 162 303 111Q340 56 430 62L544 88Q566 96 562 124L542 157L461 175L406 168Q386 193 359 209Q380 249 348 288L310 315L313 387L361 419L359 434H281L267 417L264 347L231 336L215 398L256 428L253 442H170L156 426L163 358Z" fill="url(#rex-skin)"/>
+        <path d="M178 350Q69 365 17 287Q96 323 155 259Q184 209 266 206Q283 162 303 111Q340 56 430 62L544 88Q566 96 562 124L542 157L461 175L406 168Q386 193 359 209Q380 249 348 288L310 315L313 387L361 419L359 434H281L267 417L264 347L231 336L215 398L256 428L253 442H170L156 426L163 358Z" fill="url(#rex-scales)" stroke="none"/>
+        <path d="M177 324Q190 274 254 254Q280 247 297 218L360 209Q346 252 315 287L286 305L269 342Q215 359 177 324Z" fill="#c6c494" opacity=".83"/>
+        <path d="M300 152Q329 133 370 143L419 137L552 119L535 155Q487 178 426 167L391 172Q348 188 322 176Z" fill="#20291d"/>
+        <path d="M391 150L403 169L414 149L426 164L438 146L448 160L461 145L470 157L485 143L494 154L506 140L514 150L530 137" fill="#f0e8c8" strokeWidth="2"/>
+        <path d="M387 172Q429 182 477 174L542 154Q515 187 463 193Q418 195 390 185Z" fill="#87916b"/>
+        <path d="M304 250Q337 247 359 269L389 271L399 283L368 285L342 281L312 271" fill="#708259"/>
+        <path d="M388 272L405 266L399 281M389 280L405 281L398 290" fill="#ded6a8" strokeWidth="2"/>
+        <path d="M193 405L216 400M169 424L188 420M282 415L303 410M330 429L340 419M243 324Q224 294 239 276M274 315Q308 292 314 260" fill="none" strokeWidth="2.5"/>
+        <path d="M314 100Q343 90 367 104M445 91Q483 85 519 104M330 123L345 114M535 108L546 107" fill="none" stroke="#d6dab0" strokeWidth="3"/>
+        <g className="drop-shades"><path d="M322 111L407 105L403 145Q376 155 347 141L335 121L322 122Z" fill="#111714"/><path d="M407 110L514 102L509 140Q478 151 451 137L438 115L407 120Z" fill="#111714"/><path d="M350 120L377 113M454 117L480 109" stroke="#dbe9c9" strokeWidth="4"/><path d="M405 114L438 111" strokeWidth="6"/></g>
+        <g fill="#f2d779" strokeWidth="2.5"><path d="M353 200Q389 204 405 189L414 198Q383 220 348 213Z"/><path d="M386 207L398 231L385 249L369 236L375 213Z"/></g>
+      </g>
+      <g fill="#27382a"><path d="M68 59L74 77L94 80L77 90L79 109L64 97L47 105L53 86L39 73L59 75Z"/><path d="M508 339L514 357L534 360L517 370L519 389L504 377L487 385L493 366L479 353L499 355Z"/></g>
+      <path d="M16 16H584V474H16Z" fill="none" stroke="#26372d" strokeWidth="2"/>
+    </svg>
+  );
+  if (theme === 'celebrity') return (
+    <svg className="drop-art" viewBox="0 0 600 490" role="img" aria-label="A fictional fashion icon, paparazzi cameras and lightning in a red tabloid-print collage">
+      <defs>
+        <pattern id="tabloid-dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#e43335" opacity=".53"/></pattern>
+        <linearGradient id="tabloid-coat" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d3d1c6"/><stop offset="1" stopColor="#494944"/></linearGradient>
+      </defs>
+      <rect width="600" height="490" fill="#f2eada"/>
+      <path d="M0 0H600V490H0Z" fill="url(#tabloid-dots)"/>
+      <path d="M21 53L580 6 539 445 48 480Z" fill="#a92029"/>
+      <g fill="#f5eeda" className="drop-flash"><path d="M41 58L112 112 129 34 153 128 222 88 168 160 237 190 147 186 143 270 112 196 34 230 89 166Z"/><path d="M498 101L524 169 595 136 550 199 600 239 537 223 513 295 498 228 429 240 480 196 437 145 491 166Z"/></g>
+      <g className="drop-icon-person" stroke="#171715" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round">
+        <path d="M133 490L163 339Q171 306 228 287L260 269 350 268 386 288Q446 306 457 349L500 490Z" fill="url(#tabloid-coat)"/>
+        <path d="M255 282L304 321L357 282L372 490H239Z" fill="#eeeadc"/>
+        <path d="M227 286L188 342L234 364L207 399L249 490H164L177 352M363 282L410 344L370 365L399 406L357 490H472L440 345" fill="#222221"/>
+        <path d="M285 319L305 326L324 319L330 350L305 360L280 350Z" fill="#9c1923"/><path d="M300 356L290 490H322L311 356Z" fill="#9c1923"/>
+        <path d="M268 237L263 280L304 313L348 278L340 236Z" fill="#9a8c7c"/>
+        <path d="M230 129Q240 66 304 65Q380 63 388 148L379 212Q362 266 306 271Q251 267 233 213Z" fill="#c8b9a5"/>
+        <path d="M233 174Q199 166 212 198Q219 215 239 217M382 174Q414 166 400 198Q393 215 375 217" fill="#c8b9a5"/>
+        <path d="M222 147Q209 88 258 57Q301 23 343 51Q397 48 399 109L387 158 372 144 365 100Q335 126 277 108L246 148Z" fill="#242421"/>
+        <path d="M250 97Q283 62 329 70M263 104Q310 81 352 86M347 61Q379 71 384 104" fill="none" stroke="#73716b" strokeWidth="3"/>
+        <path d="M221 157L292 152 304 163 316 151 391 156 380 193Q354 209 323 187L309 171 300 171 286 189Q252 206 233 187Z" fill="#141414"/>
+        <path d="M245 164L270 160M329 164L356 159" stroke="#f9f4e7" strokeWidth="4"/>
+        <path d="M304 179L295 214L311 219M279 237Q306 248 330 232" fill="none" strokeWidth="3"/>
+        <path d="M274 235Q300 231 330 232" stroke="#44413b" fill="none" strokeWidth="2"/>
+      </g>
+      <g className="drop-camera" transform="translate(23 290) rotate(-12 68 52)" stroke="#101010" strokeWidth="4"><rect x="0" y="14" width="136" height="89" fill="#252525"/><rect x="17" y="0" width="52" height="21" fill="#d1cbbb"/><circle cx="72" cy="59" r="35" fill="#98988c"/><circle cx="72" cy="59" r="23" fill="#202625"/><circle cx="64" cy="50" r="8" fill="#faf5e3"/><rect x="100" y="26" width="24" height="14" fill="#f7eedd"/></g>
+      <g transform="translate(448 319) rotate(12 62 53)" stroke="#101010" strokeWidth="4"><rect x="0" y="14" width="120" height="81" fill="#252525"/><rect x="12" y="0" width="50" height="19" fill="#d1cbbb"/><circle cx="66" cy="55" r="32" fill="#98988c"/><circle cx="66" cy="55" r="21" fill="#202625"/><circle cx="59" cy="48" r="8" fill="#faf5e3"/></g>
+    </svg>
+  );
+  if (theme === 'lightning') return <svg className="drop-art" viewBox="0 0 600 490" role="img" aria-label="Electric storm graphic"><rect width="600" height="490" fill="#172c45"/><circle cx="300" cy="245" r="190" fill="#a1d1fa"/><g className="drop-bolt" fill="#f2fbff" stroke="#16213a" strokeWidth="6"><path d="M340 28L150 264H276L211 462L461 194H325L410 28Z"/></g></svg>;
+  return (
+    <svg className="drop-art" viewBox="0 0 600 490" role="img" aria-label="A vintage surf graphic with palm trees, waves, a duck in sunglasses and a giant setting sun">
+      <defs>
+        <pattern id="surf-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#162e70" opacity=".45"/></pattern>
+      </defs>
+      <rect width="600" height="490" fill="#e3e9c9"/>
+      <circle cx="323" cy="210" r="177" fill="#ffb545" stroke="#173e79" strokeWidth="3"/>
+      <path d="M152 185H494M149 208H500M153 233H495M166 258H481M179 282H464M196 305H448M218 328H425" stroke="#e3e9c9" strokeWidth="7"/>
+      <g className="drop-waves"><path d="M0 317Q62 283 126 317T252 317T378 317T504 317T630 317V490H0Z" fill="#2355b3"/><path d="M0 365Q65 326 130 365T260 365T390 365T520 365T650 365V490H0Z" fill="#163b80"/><path d="M0 415Q65 378 130 415T260 415T390 415T520 415T650 415V490H0Z" fill="#1a2860"/><path d="M0 345Q65 305 130 345T260 345T390 345T520 345T650 345M0 395Q65 355 130 395T260 395T390 395T520 395T650 395" fill="none" stroke="#e3e9c9" strokeWidth="4"/></g>
+      <g className="drop-palms" fill="#1d5237" stroke="#173728" strokeWidth="3"><path d="M107 428Q72 275 128 129L145 135Q104 282 137 428Z" fill="#847b43"/><path d="M137 139Q56 70 5 158Q62 131 132 154Q38 150 19 232Q74 184 138 164Q110 228 143 269Q146 197 155 161Q200 184 236 242Q231 167 160 145Q240 114 280 140Q227 73 155 130Q144 66 90 30Q114 87 137 139Z"/>
+      <path d="M490 372Q521 251 497 167L511 161Q546 259 520 380Z" fill="#847b43"/><path d="M504 172Q443 123 403 171Q454 162 499 184Q432 187 418 239Q461 204 504 194Q494 245 519 260Q515 216 518 192Q553 202 591 238Q581 184 520 179Q568 150 594 161Q558 112 516 166Q514 120 471 92Q486 143 504 172Z"/></g>
+      <g className="drop-duck" stroke="#222e43" strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round"><ellipse cx="315" cy="383" rx="142" ry="58" fill="#edc944"/><path d="M178 366Q146 338 174 300Q197 320 227 335L270 333Q265 272 296 245Q330 217 370 242Q410 264 406 312L432 354Q459 398 393 421Q312 450 237 417Q187 403 178 366Z" fill="#f8da52"/><path d="M386 302Q412 286 449 297L472 313Q455 330 418 325L391 319Z" fill="#e77a35"/><path d="M289 271L349 268L354 278L407 272L404 301Q380 314 361 293L353 285 346 293Q319 310 298 295Z" fill="#182b48"/><path d="M306 279L326 275M369 281L389 276" stroke="#dceccc" strokeWidth="3.5"/><path d="M229 351Q270 393 333 373Q311 420 256 404Q229 390 229 351Z" fill="#e6b43f"/><path d="M261 375Q275 388 291 389M276 371Q291 384 306 383" fill="none" strokeWidth="2"/></g>
+      <rect width="600" height="490" fill="url(#surf-dots)" opacity=".35" pointerEvents="none"/>
+      <path d="M13 13H587V477H13Z" fill="none" stroke="#173e79" strokeWidth="2"/>
+    </svg>
+  );
+}
+
+function MonthPoster({ entry, latest }: { entry: SigmaMonth; latest: boolean }) {
+  const pending = entry.sigma.trim().toLowerCase() === 'pending';
+  const id = `${entry.month.toLowerCase()}-${entry.year}-title`;
+  return (
+    <article className={`month-card month-${entry.theme}`} aria-labelledby={id}>
+      <div className="drop-header"><span>PENNY ROAD SIGMAS</span><span>{entry.year} / {entry.month.slice(0, 3).toUpperCase()}</span>{latest && <span className="drop-latest">LATEST</span>}</div>
+      <h3 className="drop-month" id={id}>{entry.month}<span aria-hidden="true">.</span></h3>
+      <div className="drop-grid">
+        <div className="drop-graphic"><PosterScene theme={entry.theme}/></div>
+        <div className="drop-info">
+          <div className="drop-winner drop-panel">
+            <span className="drop-label">Sigma of the month</span>
+            <div className={`drop-name${pending ? ' is-pending' : ''}`} aria-label={entry.sigma || 'Name blank'}>{entry.sigma}</div>
+          </div>
+          <div className="drop-reason drop-panel">
+            <span className="drop-label">Reason why</span>
+            <div className="drop-description" aria-label={entry.reason || 'Reason blank'}>{entry.reason}</div>
+          </div>
+          <div className="drop-mention drop-panel">
+            <span className="drop-label">Honourable mention</span>
+            <div className="drop-small" aria-label={entry.honourableMention || 'Honourable mention blank'}>{entry.honourableMention}</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SigmaArchive() {
+  return (
+    <section className="sigma-archive" aria-labelledby="sigma-archive-title">
+      <header className="archive-intro">
+        <div className="archive-wordmark">PENNY ROAD SIGMAS</div>
+        <h2 id="sigma-archive-title">SIGMA OF<br/>THE MONTH<span>.</span></h2>
+        <div className="archive-season">MONTHLY ARCHIVE</div>
+      </header>
+      <div className="archive-stack">
+        {sigmaMonths.map((entry, index) => <MonthPoster key={`${entry.month}-${entry.year}`} entry={entry} latest={index === 0}/>)}
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
@@ -227,6 +372,7 @@ export default function Home() {
         <footer className="dungeon-footer"><span>LAST UPDATED: <time className="last-updated">{LAST_UPDATED || '–– / –– / ––––'}</time></span><span>PENNY ROAD SIGMAS</span></footer>
       </section>
       <Heaven/>
+      <SigmaArchive/>
     </main>
   );
 }
