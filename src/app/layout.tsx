@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'The opp list. | Penny Road Sigmas',
+  title: 'Penny Road Sigmas | Top 5 Opps',
   description: 'The unofficial Penny Road Sigmas top five opp ranking. Frostflight, repurposed.',
   robots: { index: false, follow: false },
 };
