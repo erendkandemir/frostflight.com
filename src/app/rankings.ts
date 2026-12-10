@@ -3,10 +3,10 @@
 export type Character = 'skiers' | 'dark-haired-duo' | 'brunette-duo' | 'brunette-man' | 'silver-dress';
 export type Ranking = { name: string; reason: string; movement: 'up' | 'down'; character: Character };
 export const rankings: Ranking[] = [
-  { name: 'uoepisteofme', reason: 'toilet brush incident', movement: 'up', character: 'skiers' },
-  { name: 'fruzzsta', reason: 'anti-sigma propaganda', movement: 'down', character: 'dark-haired-duo' },
-  { name: 'spikeybrownpubstompers', reason: 'fruzzsta puppet', movement: 'down', character: 'brunette-duo' },
-  { name: 'Max Kent', reason: 'terrible spotify wrapped', movement: 'down', character: 'brunette-man' },
+  { name: 'fruzzsta', reason: 'consistent anti-sigma propaganda. The discovery of anti-sigma plots for 2027', movement: 'up', character: 'dark-haired-duo' },
+  { name: 'uoepisteofme', reason: 'toilet brush incident', movement: 'down', character: 'skiers' },
+  { name: 'Max Kent', reason: 'Taxi incident', movement: 'up', character: 'brunette-man' },
+  { name: 'spikeybrownpubstompers', reason: 'rude online comments and involvement in anti-sigma plots', movement: 'down', character: 'brunette-duo' },
   { name: 'Christine Martin', reason: 'wont draw for us', movement: 'down', character: 'silver-dress' },
 ];
 
@@ -14,7 +14,7 @@ export const LAST_UPDATED = '';
 
 // Add or remove rows as needed. Dates and names are deliberately blank for now.
 export const cleaners: { name: string; date: string }[] = [
-  { name: '', date: '' },
+  { name: 'Rosie and Freddie', date: 'Over Christmas' },
   { name: '', date: '' },
   { name: '', date: '' },
 ];
